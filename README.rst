@@ -104,10 +104,12 @@ digital I/O pin.
 Basics
 ------
 
-To get started, import ``board`` and, and this library:
+To get started, import ``time``, ``board``, and this library:
 
 .. code:: python3
 
+
+    import time
 
     import board
     from adafruit_apds9960.apds9960 import APDS9960
@@ -193,6 +195,8 @@ and on the Proximity Trinkey it is mapped to ``board.INTERRUPT``.
 
 .. code:: python3
 
+    import digitalio
+
     int_pin = digitalio.DigitalInOut(board.D5)
     int_pin.switch_to_input(pull=digitalio.Pull.UP)
 
@@ -219,7 +223,7 @@ sensor. After checking on the interrupt it can be cleared using `clear_interrupt
     apds.enable_proximity = True
 
     while True:
-      if not interrupt_pin.value:
+      if not int_pin.value:
         print(apds.proximity)
 
         # clear the interrupt
