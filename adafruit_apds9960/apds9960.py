@@ -364,10 +364,10 @@ class APDS9960:
     def proximity_interrupt_threshold(self, setting_tuple: Tuple[int, ...]) -> None:
         if setting_tuple and 0 <= setting_tuple[0] <= 255:
             self._write8(_APDS9960_PILT, setting_tuple[0])
-        if len(setting_tuple) > 1 and 0 <= setting_tuple[0] <= 255:
+        if len(setting_tuple) > 1 and 0 <= setting_tuple[1] <= 255:
             self._write8(_APDS9960_PIHT, setting_tuple[1])
         persist = 4  # default 4
-        if len(setting_tuple) > 2 and 0 <= setting_tuple[0] <= 15:
+        if len(setting_tuple) > 2 and setting_tuple[2] >= 0:
             persist = min(setting_tuple[2], 15)
             self._set_bits(_APDS9960_PERS, _BIT_POS_PERS_PPERS, _BIT_MASK_PERS_PPERS, persist)
 
